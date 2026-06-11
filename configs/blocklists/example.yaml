@@ -1,0 +1,19 @@
+# Example config. Install to /etc/selfcontrol/config.yaml
+default_blocklist: focus
+min_duration: 15m
+
+blocklists:
+  focus:
+    - youtube.com
+    - www.youtube.com
+    - reddit.com
+    - www.reddit.com
+    - twitter.com
+    - x.com
+    - instagram.com
+    - tiktok.com
+
+  social:
+    - facebook.com
+    - instagram.com
+    - t.me

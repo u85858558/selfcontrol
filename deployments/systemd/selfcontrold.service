@@ -1,0 +1,31 @@
+[Unit]
+Description=SelfControl daemon — blocks distracting domains
+Documentation=https://github.com/u85858558/selfcontrol
+# Start after the network so domains can be resolved for nftables.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/selfcontrold
+
+# If the process is killed, systemd brings it back. This is part of the
+# enforcement: a plain kill does not lift the block.
+Restart=always
+RestartSec=2
+
+# The daemon needs root and two capabilities:
+#   CAP_NET_ADMIN        — manage nftables
+#   CAP_LINUX_IMMUTABLE  — chattr +i on /etc/hosts
+User=root
+
+# /var/lib/selfcontrol is created automatically (0700, root).
+StateDirectory=selfcontrol
+StateDirectoryMode=0700
+
+# Optional: systemd as a watchdog-over-watchdog. Uncomment to have systemd
+# restart the daemon if it stops sending sd_notify(WATCHDOG=1).
+# WatchdogSec=30
+
+[Install]
+WantedBy=multi-user.target
